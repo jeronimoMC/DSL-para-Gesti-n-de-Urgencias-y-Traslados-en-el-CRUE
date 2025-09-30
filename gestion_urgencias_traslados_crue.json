@@ -1,0 +1,349 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "descripcion": "DSL para Gestión de Urgencias y Traslados en el CRUE",
+    "fechaCreacion": "2024-01-15T10:30:00Z",
+    "autor": "Sistema CRUE",
+    "departamento": "Quindio",
+    "ciudad": "Armenia"
+  },
+  
+  "hospitales": [
+    {
+      "codigo": "H1",
+      "nombre": "Hospital San Juan de Dios Armenia",
+      "nivel": 4,
+      "camas_uci": 12,
+      "camas_uci_disponibles": 6,
+      "camas_urgencias": 40,
+      "camas_urgencias_disponibles": 20,
+      "direccion": "Carrera 14 # 20-25, Armenia",
+      "telefono": "+57-6-745-0000",
+      "especialidades": ["Cardiologia", "Neurologia", "Traumatologia", "Neonatologia", "UCI"],
+      "activo": true,
+      "coordenadas": {
+        "latitud": 4.5339,
+        "longitud": -75.6811
+      }
+    },
+    {
+      "codigo": "H2",
+      "nombre": "Clinica del Quindio",
+      "nivel": 3,
+      "camas_uci": 6,
+      "camas_uci_disponibles": 2,
+      "camas_urgencias": 25,
+      "camas_urgencias_disponibles": 12,
+      "direccion": "Calle 19 # 15-20, Armenia",
+      "telefono": "+57-6-745-1000",
+      "especialidades": ["Medicina Interna", "Cirugia General", "Pediatria"],
+      "activo": true,
+      "coordenadas": {
+        "latitud": 4.5350,
+        "longitud": -75.6800
+      }
+    },
+    {
+      "codigo": "H3",
+      "nombre": "Hospital San Rafael",
+      "nivel": 2,
+      "camas_uci": 0,
+      "camas_uci_disponibles": 0,
+      "camas_urgencias": 18,
+      "camas_urgencias_disponibles": 10,
+      "direccion": "Carrera 20 # 25-30, Armenia",
+      "telefono": "+57-6-745-2000",
+      "especialidades": ["Medicina General", "Pediatria"],
+      "activo": true,
+      "coordenadas": {
+        "latitud": 4.5320,
+        "longitud": -75.6820
+      }
+    },
+    {
+      "codigo": "H4",
+      "nombre": "Hospital Infantil de Armenia",
+      "nivel": 4,
+      "camas_uci": 8,
+      "camas_uci_disponibles": 3,
+      "camas_urgencias": 30,
+      "camas_urgencias_disponibles": 15,
+      "direccion": "Calle 15 # 22-40, Armenia",
+      "telefono": "+57-6-745-3000",
+      "especialidades": ["Neonatologia", "Pediatria", "Cardiologia Pediatrica", "UCI Neonatal"],
+      "activo": true,
+      "coordenadas": {
+        "latitud": 4.5340,
+        "longitud": -75.6790
+      }
+    }
+  ],
+
+  "ambulancias": [
+    {
+      "id": "AMB001",
+      "tipo": "MEDICALIZADA",
+      "placa": "ABC-123",
+      "disponible": true,
+      "conductor": "Carlos Mendoza",
+      "medico": "Dr. Ana García",
+      "enfermero": "María López",
+      "equipamiento": ["Ventilador", "Monitor", "Desfibrilador", "Oxígeno", "Medicamentos de Emergencia"],
+      "ubicacionActual": "Base Central CRUE Armenia",
+      "kilometraje": 45000,
+      "fechaUltimoMantenimiento": "2024-01-10",
+      "coordenadas": {
+        "latitud": 4.5339,
+        "longitud": -75.6811
+      }
+    },
+    {
+      "id": "AMB002",
+      "tipo": "BASICA",
+      "placa": "DEF-456",
+      "disponible": true,
+      "conductor": "Roberto Silva",
+      "medico": null,
+      "enfermero": "Pedro Ramírez",
+      "equipamiento": ["Oxígeno", "Botiquín Básico", "Camilla"],
+      "ubicacionActual": "Base Norte Armenia",
+      "kilometraje": 32000,
+      "fechaUltimoMantenimiento": "2024-01-12",
+      "coordenadas": {
+        "latitud": 4.5350,
+        "longitud": -75.6800
+      }
+    },
+    {
+      "id": "AMB003",
+      "tipo": "NEONATAL",
+      "placa": "GHI-789",
+      "disponible": false,
+      "conductor": "Luis Torres",
+      "medico": "Dr. Carmen Ruiz",
+      "enfermero": "Elena Vargas",
+      "equipamiento": ["Incubadora", "Ventilador Neonatal", "Monitor Neonatal", "Oxígeno", "Medicamentos Neonatales"],
+      "ubicacionActual": "En traslado",
+      "kilometraje": 28000,
+      "fechaUltimoMantenimiento": "2024-01-08",
+      "coordenadas": {
+        "latitud": 4.5320,
+        "longitud": -75.6820
+      }
+    },
+    {
+      "id": "AMB004",
+      "tipo": "MEDICALIZADA",
+      "placa": "JKL-012",
+      "disponible": true,
+      "conductor": "Miguel Herrera",
+      "medico": "Dr. Jorge Morales",
+      "enfermero": "Sandra Jiménez",
+      "equipamiento": ["Ventilador", "Monitor", "Desfibrilador", "Oxígeno", "Medicamentos de Emergencia", "Sonda"],
+      "ubicacionActual": "Base Sur Armenia",
+      "kilometraje": 38000,
+      "fechaUltimoMantenimiento": "2024-01-14",
+      "coordenadas": {
+        "latitud": 4.5340,
+        "longitud": -75.6790
+      }
+    }
+  ],
+
+  "pacientes": [
+    {
+      "id": "P001",
+      "nombre": "María Elena Rodríguez",
+      "documento": "12345678",
+      "edad": 45,
+      "estado": "CRITICO",
+      "nivelRequerido": 4,
+      "fechaNacimiento": "1979-03-15",
+      "telefonoContacto": "+57-300-123-4567",
+      "direccion": "Calle 20 #15-30, Armenia",
+      "alergias": "Penicilina, Mariscos",
+      "diagnostico": "Infarto agudo de miocardio",
+      "prioridad": 1
+    },
+    {
+      "id": "P002",
+      "nombre": "José Antonio López",
+      "documento": "87654321",
+      "edad": 32,
+      "estado": "GRAVE",
+      "nivelRequerido": 3,
+      "fechaNacimiento": "1992-07-22",
+      "telefonoContacto": "+57-300-987-6543",
+      "direccion": "Carrera 14 #25-20, Armenia",
+      "alergias": "Ninguna",
+      "diagnostico": "Trauma craneoencefálico",
+      "prioridad": 2
+    },
+    {
+      "id": "P003",
+      "nombre": "Ana Sofía Martínez",
+      "documento": "11223344",
+      "edad": 0,
+      "estado": "NEONATAL",
+      "nivelRequerido": 4,
+      "fechaNacimiento": "2024-01-15",
+      "telefonoContacto": "+57-300-555-1234",
+      "direccion": "Calle 15 #30-15, Armenia",
+      "alergias": "Desconocidas",
+      "diagnostico": "Prematuridad extrema",
+      "prioridad": 1
+    },
+    {
+      "id": "P004",
+      "nombre": "Carlos Alberto Ruiz",
+      "documento": "55667788",
+      "edad": 28,
+      "estado": "LEVE",
+      "nivelRequerido": 2,
+      "fechaNacimiento": "1996-11-08",
+      "telefonoContacto": "+57-300-777-8888",
+      "direccion": "Carrera 20 #25-25, Armenia",
+      "alergias": "Polen",
+      "diagnostico": "Fractura de brazo",
+      "prioridad": 4
+    }
+  ],
+
+  "traslados": [
+    {
+      "id": "T001",
+      "motivo": "Accidente de tránsito",
+      "origen": "Carrera 14 con Calle 20",
+      "fechaSolicitud": "2024-01-15T14:30:00Z",
+      "fechaAsignacion": "2024-01-15T14:32:00Z",
+      "fechaInicio": "2024-01-15T14:35:00Z",
+      "fechaFin": null,
+      "estado": "EN_TRASLADO",
+      "prioridad": 1,
+      "observaciones": "Paciente crítico con infarto, requiere UCI inmediata",
+      "pacienteId": "P001",
+      "ambulanciaId": "AMB001",
+      "hospitalDestinoId": "H1",
+      "distancia": 8.5,
+      "tiempoEstimado": 15,
+      "coordenadasOrigen": {
+        "latitud": 4.5350,
+        "longitud": -75.6800
+      },
+      "coordenadasDestino": {
+        "latitud": 4.5339,
+        "longitud": -75.6811
+      }
+    },
+    {
+      "id": "T002",
+      "motivo": "Caída desde altura",
+      "origen": "Construccion Calle 15",
+      "fechaSolicitud": "2024-01-15T15:00:00Z",
+      "fechaAsignacion": "2024-01-15T15:05:00Z",
+      "fechaInicio": "2024-01-15T15:08:00Z",
+      "fechaFin": "2024-01-15T15:25:00Z",
+      "estado": "COMPLETADO",
+      "prioridad": 2,
+      "observaciones": "Trauma craneoencefálico, estable pero requiere observación",
+      "pacienteId": "P002",
+      "ambulanciaId": "AMB004",
+      "hospitalDestinoId": "H2",
+      "distancia": 12.3,
+      "tiempoEstimado": 20,
+      "coordenadasOrigen": {
+        "latitud": 4.5340,
+        "longitud": -75.6790
+      },
+      "coordenadasDestino": {
+        "latitud": 4.5350,
+        "longitud": -75.6800
+      }
+    },
+    {
+      "id": "T003",
+      "motivo": "Parto prematuro",
+      "origen": "Hospital Materno Infantil",
+      "fechaSolicitud": "2024-01-15T16:15:00Z",
+      "fechaAsignacion": "2024-01-15T16:18:00Z",
+      "fechaInicio": "2024-01-15T16:20:00Z",
+      "fechaFin": null,
+      "estado": "EN_TRASLADO",
+      "prioridad": 1,
+      "observaciones": "Neonato prematuro de 28 semanas, requiere UCI neonatal especializada",
+      "pacienteId": "P003",
+      "ambulanciaId": "AMB003",
+      "hospitalDestinoId": "H4",
+      "distancia": 15.7,
+      "tiempoEstimado": 25,
+      "coordenadasOrigen": {
+        "latitud": 6.2300,
+        "longitud": -75.6000
+      },
+      "coordenadasDestino": {
+        "latitud": 6.2600,
+        "longitud": -75.5700
+      }
+    },
+    {
+      "id": "T004",
+      "motivo": "Accidente deportivo",
+      "origen": "Polideportivo Armenia",
+      "fechaSolicitud": "2024-01-15T17:00:00Z",
+      "fechaAsignacion": "2024-01-15T17:15:00Z",
+      "fechaInicio": "2024-01-15T17:18:00Z",
+      "fechaFin": "2024-01-15T17:35:00Z",
+      "estado": "COMPLETADO",
+      "prioridad": 4,
+      "observaciones": "Fractura de brazo, paciente estable",
+      "pacienteId": "P004",
+      "ambulanciaId": "AMB002",
+      "hospitalDestinoId": "H3",
+      "distancia": 5.2,
+      "tiempoEstimado": 12,
+      "coordenadasOrigen": {
+        "latitud": 4.5320,
+        "longitud": -75.6820
+      },
+      "coordenadasDestino": {
+        "latitud": 4.5320,
+        "longitud": -75.6820
+      }
+    }
+  ],
+
+  "reglasNegocio": {
+    "tiempoRespuesta": {
+      "prioridad1": 5,
+      "prioridad2": 15,
+      "prioridad3": 20,
+      "prioridad4": 30,
+      "prioridad5": 45
+    },
+    "distanciaMaxima": 100.0,
+    "capacidadMaximaHospital": {
+      "nivel1": 10,
+      "nivel2": 20,
+      "nivel3": 30,
+      "nivel4": 50
+    },
+    "equipamientoMinimo": {
+      "BASICA": ["Oxígeno", "Botiquín Básico", "Camilla"],
+      "MEDICALIZADA": ["Ventilador", "Monitor", "Desfibrilador", "Oxígeno", "Medicamentos de Emergencia"],
+      "NEONATAL": ["Incubadora", "Ventilador Neonatal", "Monitor Neonatal", "Oxígeno", "Medicamentos Neonatales"]
+    }
+  },
+
+  "estadisticas": {
+    "totalTraslados": 4,
+    "trasladosCompletados": 2,
+    "trasladosEnProceso": 2,
+    "trasladosCancelados": 0,
+    "tiempoPromedioAsignacion": 8.5,
+    "tiempoPromedioTraslado": 18.5,
+    "pacientesCriticos": 2,
+    "pacientesGraves": 1,
+    "pacientesLeves": 1,
+    "pacientesNeonatales": 1
+  }
+}

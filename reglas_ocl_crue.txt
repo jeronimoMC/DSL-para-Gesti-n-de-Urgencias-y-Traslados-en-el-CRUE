@@ -1,0 +1,250 @@
+# Parte 2: Reglas OCL para DSL de Gestión de Urgencias y Traslados en el CRUE
+
+## Reglas OCL de Validación de Traslados
+
+### 1. Validación de Complejidad Hospitalaria
+**Contexto:** Traslado
+**Descripción:** El hospital receptor debe tener el nivel de complejidad mínimo requerido por el paciente
+**Regla OCL:**
+```
+context Traslado
+inv: self.hospitalDestino.nivel >= self.paciente.nivelRequerido
+```
+
+### 2. Validación de Disponibilidad UCI para Pacientes Críticos
+**Contexto:** Traslado
+**Descripción:** Si el paciente es crítico, el hospital debe tener al menos una cama UCI disponible
+**Regla OCL:**
+```
+context Traslado
+inv: self.paciente.estado = EstadoPaciente::CRITICO implies self.hospitalDestino.camasUCIDisponibles > 0
+```
+
+### 3. Validación de Capacidad UCI
+**Contexto:** Hospital
+**Descripción:** No se pueden asignar más pacientes críticos que las camas UCI disponibles
+**Regla OCL:**
+```
+context Hospital
+inv: self.camasUCIDisponibles >= 0 and 
+    self.camasUCIDisponibles <= self.camasUCI
+```
+
+### 4. Validación de Adecuación de Ambulancia
+**Contexto:** Traslado
+**Descripción:** La ambulancia asignada debe ser adecuada para el estado del paciente
+**Regla OCL:**
+```
+context Traslado
+inv: self.ambulancia.esAdecuada(self.paciente.estado) = true
+```
+
+### 5. Validación de No Duplicación de Traslados
+**Contexto:** Traslado
+**Descripción:** Un paciente no puede ser trasladado dos veces al mismo hospital en el mismo día
+**Regla OCL:**
+```
+context Traslado
+inv: Traslado.allInstances()->select(t | t.paciente = self.paciente and 
+    t.hospitalDestino = self.hospitalDestino and 
+    t.fechaSolicitud.date = self.fechaSolicitud.date and 
+    t <> self)->isEmpty()
+```
+
+### 6. Validación de Disponibilidad de Ambulancia
+**Contexto:** Traslado
+**Descripción:** La ambulancia asignada debe estar disponible
+**Regla OCL:**
+```
+context Traslado
+inv: self.ambulancia.disponible = true
+```
+
+### 7. Validación de Estado del Traslado
+**Contexto:** Traslado
+**Descripción:** El estado del traslado debe ser válido según el flujo de trabajo
+**Regla OCL:**
+```
+context Traslado
+inv: self.estado in {EstadoTraslado::SOLICITADO, EstadoTraslado::ASIGNADO, 
+    EstadoTraslado::EN_CAMINO, EstadoTraslado::EN_TRASLADO, 
+    EstadoTraslado::COMPLETADO, EstadoTraslado::CANCELADO}
+```
+
+### 8. Validación de Prioridad del Traslado
+**Contexto:** Traslado
+**Descripción:** La prioridad debe estar en el rango válido (1-5)
+**Regla OCL:**
+```
+context Traslado
+inv: self.prioridad >= 1 and self.prioridad <= 5
+```
+
+### 9. Validación de Fechas del Traslado
+**Contexto:** Traslado
+**Descripción:** Las fechas deben seguir una secuencia lógica
+**Regla OCL:**
+```
+context Traslado
+inv: self.fechaAsignacion >= self.fechaSolicitud and
+    (self.fechaInicio = null or self.fechaInicio >= self.fechaAsignacion) and
+    (self.fechaFin = null or self.fechaFin >= self.fechaInicio)
+```
+
+### 10. Validación de Pacientes Neonatales
+**Contexto:** Traslado
+**Descripción:** Pacientes neonatales deben ser asignados a ambulancias neonatales
+**Regla OCL:**
+```
+context Traslado
+inv: self.paciente.estado = EstadoPaciente::NEONATAL implies 
+    self.ambulancia.tipo = TipoAmbulancia::NEONATAL
+```
+
+### 11. Validación de Capacidad Total del Hospital
+**Contexto:** Hospital
+**Descripción:** El hospital no puede exceder su capacidad total
+**Regla OCL:**
+```
+context Hospital
+inv: (self.camasUCI + self.camasUrgencias) >= 
+    (self.camasUCIDisponibles + self.camasUrgenciasDisponibles)
+```
+
+### 12. Validación de Edad del Paciente
+**Contexto:** Paciente
+**Descripción:** La edad del paciente debe ser válida
+**Regla OCL:**
+```
+context Paciente
+inv: self.edad >= 0 and self.edad <= 150
+```
+
+### 13. Validación de Nivel de Complejidad del Hospital
+**Contexto:** Hospital
+**Descripción:** El nivel de complejidad debe estar en el rango válido (1-4)
+**Regla OCL:**
+```
+context Hospital
+inv: self.nivel >= 1 and self.nivel <= 4
+```
+
+### 14. Validación de Ambulancia Ocupada
+**Contexto:** Ambulancia
+**Descripción:** Una ambulancia no puede estar disponible y ocupada al mismo tiempo
+**Regla OCL:**
+```
+context Ambulancia
+inv: self.disponible = true implies 
+    Traslado.allInstances()->select(t | t.ambulancia = self and 
+    t.estado in {EstadoTraslado::ASIGNADO, EstadoTraslado::EN_CAMINO, 
+    EstadoTraslado::EN_TRASLADO})->isEmpty()
+```
+
+### 15. Validación de Tiempo de Respuesta
+**Contexto:** Traslado
+**Descripción:** Los traslados de alta prioridad deben ser asignados rápidamente
+**Regla OCL:**
+```
+context Traslado
+inv: self.prioridad = 1 implies 
+    (self.fechaAsignacion - self.fechaSolicitud).minutes <= 5
+```
+
+### 16. Validación de Distancia Máxima
+**Contexto:** Traslado
+**Descripción:** La distancia del traslado no debe exceder un límite razonable
+**Regla OCL:**
+```
+context Traslado
+inv: self.distancia <= 100.0
+```
+
+### 17. Validación de Equipamiento de Ambulancia
+**Contexto:** Traslado
+**Descripción:** La ambulancia debe tener el equipamiento necesario para el tipo de paciente
+**Regla OCL:**
+```
+context Traslado
+inv: self.paciente.estado = EstadoPaciente::CRITICO implies 
+    self.ambulancia.equipamiento->includes('Ventilador') and
+    self.ambulancia.equipamiento->includes('Monitor')
+```
+
+### 18. Validación de Especialidades del Hospital
+**Contexto:** Traslado
+**Descripción:** El hospital debe tener las especialidades necesarias para el paciente
+**Regla OCL:**
+```
+context Traslado
+inv: self.paciente.estado = EstadoPaciente::NEONATAL implies 
+    self.hospitalDestino.especialidades->includes('Neonatología')
+```
+
+### 19. Validación de Estado del Hospital
+**Contexto:** Traslado
+**Descripción:** El hospital destino debe estar activo
+**Regla OCL:**
+```
+context Traslado
+inv: self.hospitalDestino.activo = true
+```
+
+### 20. Validación de Cancelación de Traslado
+**Contexto:** Traslado
+**Descripción:** Un traslado cancelado no puede ser completado
+**Regla OCL:**
+```
+context Traslado
+inv: self.estado = EstadoTraslado::CANCELADO implies 
+    self.fechaFin = null
+```
+
+## Reglas OCL de Integridad del Sistema
+
+### 21. Validación de Unicidad de ID de Paciente
+**Contexto:** Paciente
+**Descripción:** Cada paciente debe tener un ID único
+**Regla OCL:**
+```
+context Paciente
+inv: Paciente.allInstances()->select(p | p.id = self.id)->size() = 1
+```
+
+### 22. Validación de Unicidad de Código de Hospital
+**Contexto:** Hospital
+**Descripción:** Cada hospital debe tener un código único
+**Regla OCL:**
+```
+context Hospital
+inv: Hospital.allInstances()->select(h | h.codigo = self.codigo)->size() = 1
+```
+
+### 23. Validación de Unicidad de ID de Ambulancia
+**Contexto:** Ambulancia
+**Descripción:** Cada ambulancia debe tener un ID único
+**Regla OCL:**
+```
+context Ambulancia
+inv: Ambulancia.allInstances()->select(a | a.id = self.id)->size() = 1
+```
+
+### 24. Validación de Unicidad de ID de Traslado
+**Contexto:** Traslado
+**Descripción:** Cada traslado debe tener un ID único
+**Regla OCL:**
+```
+context Traslado
+inv: Traslado.allInstances()->select(t | t.id = self.id)->size() = 1
+```
+
+### 25. Validación de Consistencia de Referencias
+**Contexto:** Traslado
+**Descripción:** Las referencias a paciente, ambulancia y hospital deben ser válidas
+**Regla OCL:**
+```
+context Traslado
+inv: Paciente.allInstances()->exists(p | p.id = self.pacienteId) and
+    Ambulancia.allInstances()->exists(a | a.id = self.ambulanciaId) and
+    Hospital.allInstances()->exists(h | h.codigo = self.hospitalDestinoId)
+```
